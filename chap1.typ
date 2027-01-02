@@ -169,11 +169,11 @@ $
   如果内积空间$L$是完备的，则称它为Hilbert空间$cal(H)$。
 ]
 
-#block(breakable: false)[
-  #theorem(subname: [量子力学基本原理（其二）])[
-    可观察物理量由Hermite算符$hat(A)$表示，测量它的结果是$hat(A)$的本征值$lambda$，测量后体系处于对应的本征态$psi$。
-  ]
+
+#theorem(subname: [量子力学基本原理（其二）])[
+  可观察物理量由Hermite算符$hat(A)$表示，测量它的结果是$hat(A)$的本征值$lambda$，测量后体系处于对应的本征态$psi$。
 ]
+
 
 #definition(subname: [算符])[
   在Hilbert空间中，算符$hat(A)$是将一个态矢量映射到另一个态矢量的线性变换。
@@ -261,7 +261,7 @@ $
   如果体系处于归一化态$Psi$。通过实验测量它位于一组正交归一态${Psi_i}$的概率为：
   $
     PP_i = abs(braket(Psi_i, Psi))^2
-  $ <text.maroon>
+  $ <text.red>
 ]
 
 进一步从态空间的完备性有
@@ -308,9 +308,7 @@ $
 $
 取 $alpha=theta=pi/4$，$delta=0$ 时全透，$delta=pi$ 时全挡。改变相对相位会改变实验结果，给整个态乘 $e^(i chi)$ 则不影响任何投影概率。这就是用射线表示纯态的物理理由。
 
-#block(sticky: true)[
 == 对称性
-]
 
 === 群
 
@@ -347,7 +345,7 @@ $
 - $"U"(n)$：$n$阶酉群，由所有$n times n$酉矩阵组成，特别地$"U"(1): e^(i theta)$，$theta in RR$，是复平面上单位圆上的旋转群
 - $"SO"(n)$：$n$阶特殊正交群，由所有$n times n$行列式为1的正交矩阵组成，$n$维空间转动群
 
-#block(breakable: false)[
+
   #definition(subname: [群表示])[
     群$cal(G)$的表示是将群元素映射到线性变换的映射
     $
@@ -363,7 +361,7 @@ $
 
     $cal(G)$到$"GL"(n)$的同态$T: cal(G) -> "GL"(n)$称为$n$维表示。若$V$是有限维的，则称表示为有限维表示。
   ]
-]
+
 
 群$cal(G)$的任一表示空间为$V$的表示$T$定义了许多矩阵表示。因为若${v_1,...,v_n}$是$V$的一组基，即
 $
@@ -408,7 +406,7 @@ $
 观察者$cal(O)$通过实验测量处于归一化态$Psi$的物理体系位于一组正交归一态${Psi_1, Psi_2, ..., Psi_n}$的几率与另一个观察者$cal(O)'$对同一个物理体系的状态$Psi'$通过实验测量位于对应的正交归一态${Psi_1', Psi_2', ..., Psi_n'}$的几率相同
 $
   abs(braket(Psi_i, Psi))^2 = abs(braket(Psi_i', Psi'))^2
-$ <text.maroon>
+$ <text.red>
 联系${Psi_i}$与${Psi_i'}$的线性变换$T$成为*对称性变换*。
 
 #theorem(subname: [对称性变换形成群])[
@@ -1071,13 +1069,13 @@ $
   Lambda^mu_(" "sigma) Lambda^nu_(" "rho) g_(mu nu) = g_(sigma rho)\
 $
 
-=== Lorentz群
+=== Lorentz群与非齐次Lorentz群
 
 #definition(subname: [非齐次Lorentz变换])[
   非齐次Lorentz变换是指在四维时空中，坐标矢量$x^mu$经过线性变换和位移后得到新的坐标矢量$x'^mu$的变换。它可以表示为：
   $
     T(Lambda,a): x^mu -> x'^mu = Lambda^mu_(" "nu) x^nu + a^mu
-  $ <text.maroon>
+  $ <text.red>
   其中，$Lambda^mu_(" "nu)$是Lorentz变换矩阵，满足保持时空间隔不变的条件，而$a^mu$是平移向量。
 ]
 可以证明其构成一个群。
@@ -1105,24 +1103,23 @@ $
 ]
 
 #exercise(count: false, subname: [1.1])[
-  对非齐次 Lorentz 变换求 $T^(-1)(Lambda,a)$。题单右端印为 $T(Lambda^(-1),-Lambda a)$。
+  对非齐次 Lorentz 变换求 $T^(-1)(Lambda,a)$。
 ]
 #solution[
   从 $x'=Lambda x+a$ 出发。先把新原点减掉，再把坐标轴变回去，
   $
     x=Lambda^(-1)(x'-a)
-      =Lambda^(-1)x'-Lambda^(-1)a.
+    =Lambda^(-1)x'-Lambda^(-1)a
   $
-  由 $Lambda^T g Lambda=g$ 得 $Lambda^(-1)=g^(-1)Lambda^T g$，亦即 $(Lambda^(-1))^mu_(" "nu)=g^(mu rho) Lambda^sigma_(" "rho) g_(sigma nu)$。代回去从两边检查，
+  由 $Lambda^TT g Lambda=g$ 得 $Lambda^(-1)=g^(-1)Lambda^TT g$，亦即 $(Lambda^(-1))^mu_(" "nu)=g^(mu rho) Lambda^sigma_(" "rho) g_(sigma nu)$。代回去从两边检查，
   $
-    Lambda^(-1)(Lambda x+a)-Lambda^(-1)a&=x, \
-    Lambda(Lambda^(-1)x-Lambda^(-1)a)+a&=x .
+    Lambda^(-1)(Lambda x+a)-Lambda^(-1)a & =x \
+     Lambda(Lambda^(-1)x-Lambda^(-1)a)+a & =x
   $
   因此
   $
-    T^(-1)(Lambda,a)=T(Lambda^(-1),-Lambda^(-1)a).
+    T^(-1)(Lambda,a)=T(Lambda^(-1),-Lambda^(-1)a)
   $
-  题单平移项中的 $Lambda$ 漏印了逆号。若用 $-Lambda a$，复合后通常还剩 $(Lambda^(-1)-Lambda)a$。只有在这个余项为零的特殊情形下才会碰巧通过检验。
 ]
 
 #exercise(count: false, subname: [1.2])[
@@ -1131,15 +1128,15 @@ $
 #solution[
   右边的算符先作用。保留两次操作之间的坐标 $x'$，
   $
-    x'&=Lambda x+a, \
-    x''&=overline(Lambda)x'+overline(a)
-       =overline(Lambda)Lambda x+overline(Lambda)a+overline(a).
+     x' & =Lambda x+a \
+    x'' & =overline(Lambda)x'+overline(a)
+          =overline(Lambda)Lambda x+overline(Lambda)a+overline(a)
   $
-  比较 $x$ 的系数与常数项即得所求。又有 $(overline(Lambda)Lambda)^T g(overline(Lambda)Lambda)=Lambda^T g Lambda=g$，所以线性部分仍为 Lorentz 变换。
+  比较 $x$ 的系数与常数项即得所求。又有 $(overline(Lambda)Lambda)^TT g(overline(Lambda)Lambda)=Lambda^TT g Lambda=g$，所以线性部分仍为 Lorentz 变换。
 
   特别地，$T(Lambda,0)T(I,a)T(Lambda,0)^(-1)=T(I,Lambda a)$。先平移再旋转，位移也跟着转。平移构成正规子群，但一般不与转动对易，这正是半直积的含义。
 ]
-
+#separator
 #newpara()
 对
 $
@@ -1190,13 +1187,13 @@ $
   记这一集合为 $G_0$，$e_0=(1,0,0,0)$。由 Lorentz 条件看矩阵的第零列和第零行，
   $
     (Lambda^0_(" "0))^2-sum_i (Lambda^i_(" "0))^2
-      =(Lambda^0_(" "0))^2-sum_i (Lambda^0_(" "i))^2=1.
+    =(Lambda^0_(" "0))^2-sum_i (Lambda^0_(" "i))^2=1
   $
   若 $u$ 是未来类时矢量，$u^0>abs(vb(u))$，用 Cauchy 不等式得
   $
     (Lambda u)^0
-      >= Lambda^0_(" "0)u^0
-       -sqrt((Lambda^0_(" "0))^2-1) abs(vb(u)) >0.
+    >= Lambda^0_(" "0)u^0
+    -sqrt((Lambda^0_(" "0))^2-1) abs(vb(u)) >0
   $
   取 $u=Lambda_2 e_0$，再作用 $Lambda_1$，就有 $(Lambda_1 Lambda_2)^0_(" "0)>0$。它还是单位类时矢量的时间分量，故至少为 $1$。行列式相乘仍为 $+1$。这证明封闭性。
 
@@ -1210,51 +1207,54 @@ $
   记 $cal(P)=op("diag")(1,-1,-1,-1)$，$cal(T)=op("diag")(-1,1,1,1)$。这两者是作用于坐标的矩阵。由 $cal(P)^2=I$，$det cal(P)=-1$ 且 $cal(P)e_0=e_0$，有
   $
     det(Lambda cal(P))=+1, quad
-    (Lambda cal(P))^0_(" "0)=Lambda^0_(" "0)>=1 .
+    (Lambda cal(P))^0_(" "0)=Lambda^0_(" "0)>=1
   $
   因此 $T(Lambda cal(P),a) in G_0$，且
   $
-    T(Lambda,a)=T(Lambda cal(P),a)T(cal(P),0).
+    T(Lambda,a)=T(Lambda cal(P),a)T(cal(P),0)
   $
   反过来，第一叶任一元素右乘 $T(cal(P),0)$，行列式变号，时间方向保留，恰在所求的一叶。两边的包含关系都已证明。
 ]
 
 #exercise(count: false, subname: [1.5])[
-  题单给定 $det Lambda=+1$、$Lambda^0_(" "0)<=-1$，要求写成第一叶与时间反演的乘积。检验并给出分解。
+  给定 $det Lambda=+1$、$Lambda^0_(" "0)<=-1$，要求写成第一叶与时间反演的乘积。检验并给出分解。
 ]
 #solution[
   $cal(T)e_0=-e_0$，而 $det cal(T)=-1$。所以对任意 $L in "SO"^+ (1,3)$，$L cal(T)$ 的行列式为 $-1$，不能等于题给的 $+1$。仅取 $Lambda=-I$ 就是反例。
 
   在四维时空，$cal(P) cal(T)=-I$ 的行列式为 $+1$。令 $L=Lambda cal(P)cal(T)=-Lambda$，则 $det L=+1$，$L^0_(" "0)=-Lambda^0_(" "0)>=1$，因而
   $
-    T(Lambda,a)=T(L,a)T(cal(P)cal(T),0).
+    T(Lambda,a)=T(L,a)T(cal(P)cal(T),0)
   $
   逆向验算也成立。若保留题目的行列式条件，所需代表元就是 $cal(P)cal(T)$。若要只乘 $cal(T)$，应把行列式改成 $-1$。
 ]
 
 #exercise(count: false, subname: [1.6])[
-  题单给定 $det Lambda=-1$、$Lambda^0_(" "0)<=-1$，要求写成第一叶与时空联合反射的乘积。检验并给出分解。
+  给定 $det Lambda=-1$、$Lambda^0_(" "0)<=-1$，要求写成第一叶与时空联合反射的乘积。检验并给出分解。
 ]
 #solution[
   联合反射的行列式为 $+1$，与题给的符号不符。令 $L=Lambda cal(T)$，则 $det L=(-1)(-1)=+1$，$L^0_(" "0)=-Lambda^0_(" "0)>=1$。利用 $cal(T)^2=I$ 得
   $
-    T(Lambda,a)=T(L,a)T(cal(T),0).
+    T(Lambda,a)=T(L,a)T(cal(T),0)
   $
-  反过来，所有这样的乘积都满足题设的两项条件。题单第 5、6 题及正文相应列表应将最后两个代表元对调。四个分支的代表元如下。
+  反过来，所有这样的乘积都满足题设的两项条件。四个分支的代表元如下。
   #align(center)[
     #table(
-      columns: (1fr,1.3fr,1fr,1.6fr),align:center,inset: 5pt, stroke: .4pt,
-      [$det Lambda$],[$Lambda^0_(" "0)$],[代表元],[变换后的 $e_0$],
-      [$+1$],[$>=+1$],[$I$],[未来],
-      [$-1$],[$>=+1$],[$cal(P)$],[未来],
-      [$+1$],[$<=-1$],[$cal(P)cal(T)$],[过去],
-      [$-1$],[$<=-1$],[$cal(T)$],[过去],
+      columns: (1fr, 1.3fr, 1fr, 1.6fr),
+      align: center,
+      inset: 5pt,
+      stroke: .4pt,
+      [$det Lambda$], [$Lambda^0_(" "0)$], [代表元], [变换后的 $e_0$],
+      [$+1$], [$>=+1$], [$I$], [未来],
+      [$-1$], [$>=+1$], [$cal(P)$], [未来],
+      [$+1$], [$<=-1$], [$cal(P)cal(T)$], [过去],
+      [$-1$], [$<=-1$], [$cal(T)$], [过去],
     )
   ]
   两个离散标记沿连续路径都不能跳变。第一叶的每个元素可分解为平移、连续的标准推进与空间转动，它们都能连续退回单位元。故乘上各代表元所得的四个集合正好是四个连通分支。这里尚未涉及态空间上的反幺正算符。
 ]
 
-=== Poincaré代数
+=== Lorentz群的Poincaré代数
 
 在单位变换附近，变换参数可以写为
 $
@@ -1262,6 +1262,10 @@ $
 $
 其中$omega^mu_(" "nu)$是无穷小的反对称矩阵，$epsilon^mu$是无穷小的平移参数。
 
+由于
+$
+  Lambda^TT g Lambda = g
+$
 有限制
 $
   g_(sigma rho) = g_(mu nu) (g^mu_(" "sigma) + omega^mu_(" "sigma)) (g^nu_(" "rho) + omega^nu_(" "rho)) = g_(sigma rho) + omega_(sigma rho) + omega_(rho sigma) + O(omega^2)
@@ -1296,7 +1300,7 @@ $
   $
   （实际上是$beta^i$）是快度，它们是Lorentz boost的无穷小参数
 
-尤其生成的第一叶的*有限大的变换*
+由其生成的第一叶的*有限大的变换*
 $
   Lambda^mu_(" "nu) = exp(omega)^mu_(" "nu), a^mu = epsilon^mu
 $
@@ -1366,7 +1370,7 @@ $
 
 在光锥坐标 $x^±=t plus.minus z$ 中，上述推进使 $x^± -> e^(±chi) x^±$。连续作两次同方向推进，伸缩因子相乘，因而快度相加。
 
-=== 态矢量的Lorentz变换
+=== 态矢量的非齐次Lorentz变换
 
 Hilbert空间中不同参考系观察者对同一个态矢量描述之间的变换
 $
@@ -1376,7 +1380,7 @@ $
 $
   U(Lambda,a) = U(T(Lambda,a))
 $
-是Lorentz群在态空间的幺正表示。它满足
+是非齐次Lorentz群在态空间的幺正表示。它满足
 $
   U(1 + omega, epsilon) = 1 + i/2 omega_(rho sigma) J^(rho sigma) + i epsilon^rho P_rho + O(omega^2, epsilon^2)
 $
@@ -1390,10 +1394,10 @@ $
 $
 #newpara()
 
-非齐次Lorentz群的Lie代数由$J^(rho sigma), P_rho$生成
+*非齐次Lorentz群的Lie代数由$J^(rho sigma), P_rho$生成*
 $
   U(e^omega, epsilon) = e^(i/2 omega_(rho sigma) J^(rho sigma) + i epsilon^rho P_rho)
-$
+$<text.red>
 半直积结构给出Lorentz变换和平移一般不对易，严格地
 $
   U(Lambda, a) = U(I, a) U(Lambda, 0) = e^(i epsilon_rho P^rho) e^(i/2 omega_(rho sigma) J^(rho sigma))
@@ -1420,13 +1424,13 @@ $
 $
   U(Lambda, a) J^(rho sigma) U^(-1) (Lambda, a) = Lambda^(" "rho)_(mu) Lambda^(" "sigma)_(nu) (J^(mu nu) + a^mu P^nu - a^nu P^mu)\
   U(Lambda, a) P^rho U^(-1) (Lambda, a) = Lambda^(" "rho)_(mu) P^mu
-$
+$<text.red>
 - 对齐次Lorentz变换$a = 0$，有$J^(rho sigma)$是二阶张量，$P^rho$是四矢量
   $
             U P^rho U^(-1) & = Lambda^(" "rho)_(mu) P^m \
     U J^(rho sigma) U^(-1) & = Lambda^(" "rho)_(mu) Lambda^(" "sigma)_(nu) J^(mu nu)
   $
-- 对平移变换$Lambda^mu_(" "nu) = g^mu_(" "nu)$，有$P^rho$不变，$J^(rho sigma)$改变；动量不依赖时空原点，而角动量类的量依赖原点。
+- 对平移变换$Lambda^mu_(" "nu) = g^mu_(" "nu)$，有$P^rho$不变1，$J^(rho sigma)$改变；动量不依赖时空原点，而角动量类的量依赖原点。
   $
             U P^rho U^(-1) & = P^rho \
     U J^(rho sigma) U^(-1) & = J^(rho sigma) + a^rho P^sigma - a^sigma P^rho
@@ -1508,61 +1512,63 @@ $
 #exercise(count: false, subname: [1.7])[
   令 $G=1/2 omega_(mu nu) J^(mu nu)+epsilon_mu P^mu$。从
   $
-    i[G,J^(rho sigma)]&=omega_mu^(" "rho) J^(mu sigma)
-       +omega_nu^(" "sigma) J^(rho nu)+epsilon^rho P^sigma-epsilon^sigma P^rho, \
-    i[G,P^rho]&=omega_mu^(" "rho) P^mu
+    i[G,J^(rho sigma)] & =omega_mu^(" "rho) J^(mu sigma)
+                         +omega_nu^(" "sigma) J^(rho nu)+epsilon^rho P^sigma-epsilon^sigma P^rho, \
+            i[G,P^rho] & =omega_mu^(" "rho) P^mu
   $
   导出 $vb(J), vb(K), vb(P), H$ 间的全部对易关系。题单末两行分别写 $[K^i,P^j]=i H delta_(i j)$ 与 $[K^i,H]=-i P^i$，需一并检验。
 ]
 #solution[
+
   *一　比较独立参数*
 
-  把 $omega_mu^(" "rho)$ 写成 $omega_(mu nu) g^(nu rho)$。由于 $omega_(mu nu)$ 反对称，系数 $A^(mu nu)$ 只有反对称部分有贡献，
+  把 $omega_mu^(" "rho)$ 写成 $omega_(mu nu) g^(nu rho)$。由于 $omega_(mu nu)$ 反对称，+系数 $A^(mu nu)$ 只有反对称部分有贡献，
   $
-    omega_(mu nu) A^(mu nu)=1/2 omega_(mu nu)(A^(mu nu)-A^(nu mu)).
+    omega_(mu nu) A^(mu nu)=1/2 omega_(mu nu)(A^(mu nu)-A^(nu mu))
   $
   分别比较 $omega_(mu nu)/2$ 和 $epsilon_mu$，得到
   $
-    i[J^(mu nu),J^(rho sigma)]
-      &= g^(nu rho) J^(mu sigma)-g^(mu rho) J^(nu sigma)
-       -g^(mu sigma) J^(rho nu)+g^(nu sigma) J^(rho mu), \
-    i[P^mu,J^(rho sigma)] &= g^(mu rho) P^sigma-g^(mu sigma)P^rho, \
-    [P^mu,P^nu]&=0.
+    i[J^(mu nu),J^(rho sigma)] & = g^(nu rho) J^(mu sigma)-g^(mu rho) J^(nu sigma)
+                                 -g^(mu sigma) J^(rho nu)+g^(nu sigma) J^(rho mu) \
+         i[P^mu,J^(rho sigma)] & = g^(mu rho) P^sigma-g^(mu sigma)P^rho \
+                   [P^mu,P^nu] & =0
   $
+  #newpara()
   *二　代入三维生成元*
 
   沿用正文的 $J^1=-J^(23)$ 及循环置换，$K^i=-J^(0 i)$，$H=P^0$。先选互异的 $1,2,3$，时空非对角度规分量为零，所以
   $
-    i[J^1,J^2] &= i[J^(23),J^(31)] =-J^(21)=-J^3, \
-    i[J^1,K^2] &= i[J^(23),J^(02)] = J^(03)=-K^3, \
-    i[K^1,K^2] &= i[J^(01),J^(02)] =-J^(12)= J^3 .
+    i[J^1,J^2] & = i[J^(23),J^(31)] =-J^(21)=-J^3 \
+    i[J^1,K^2] & = i[J^(23),J^(02)] = J^(03)=-K^3 \
+    i[K^1,K^2] & = i[J^(01),J^(02)] =-J^(12)= J^3
   $
   循环置换生成其余非零分量，交换指标变号。$[J^i,K^i]$ 中两组四维指标互不重合，也为零。故
   $
-    [J^i,J^j]&=i epsilon_(i j k) J^k, quad [J^i,K^j]=i epsilon_(i j k)K^k,
-      quad [K^i,K^j]=-i epsilon_(i j k)J^k .
+    [J^i,J^j] & =i epsilon_(i j k) J^k, quad [J^i,K^j]=i epsilon_(i j k)K^k,
+                quad [K^i,K^j]=-i epsilon_(i j k)J^k
   $
   再用 $i[J^(mu nu),P^rho]=g^(rho nu) P^mu-g^(rho mu)P^nu$，
   $
-    i[J^1,P^j]&=-g^(j 3)P^2+g^(j 2)P^3
-      =delta_(j 3) P^2-delta_(j 2)P^3, \
-    i[K^i,P^j]&=-g^(j i) H+g^(j 0)P^i=delta_(i j)H, \
-    i[K^i,H]&=-g^(0 i)H+g^(0 0)P^i=P^i .
+    i[J^1,P^j] & =-g^(j 3)P^2+g^(j 2)P^3
+                 =delta_(j 3) P^2-delta_(j 2)P^3 \
+    i[K^i,P^j] & =-g^(j i) H+g^(j 0)P^i=delta_(i j)H \
+      i[K^i,H] & =-g^(0 i)H+g^(0 0)P^i=P^i
   $
   纯转动不混合时间分量。合并可得
   $
-    [J^i,P^j]&=i epsilon_(i j k) P^k, quad
-    [K^i,P^j]=-i delta_(i j)H, quad [K^i,H]=-i P^i, \
-    [J^i,H]&=[P^i,H]=[P^i,P^j]=[H,H]=0 .
+    [J^i,P^j] & =i epsilon_(i j k) P^k, quad
+                [K^i,P^j]=-i delta_(i j)H, quad [K^i,H]=-i P^i \
+      [J^i,H] & =[P^i,H]=[P^i,P^j]=[H,H]=0
   $
+  #newpara()
   *三　用质量壳检查两个符号*
 
   由 $[H,P^j]=0$，
   $
     [K^i,H^2-vb(P)^2]
-      =-2i H P^i+2i P^i H=0.
+    =-2i H P^i+2i P^i H=0
   $
-  对上指标 $P^j$，这两条推进关系必须同号。若定义 $K'^i=+J^(0 i)$，则两者同时改为正号。若把空间动量降为 $P_j=-P^j$，则 $[K^i,P_j]=+i delta_(i j) H$。题单与正文分别出现了两种异号写法，按各自印出的上指标都无法通过这个检验。
+  对上指标 $P^j$，这两条推进关系必须同号。若定义 $K'^i=+J^(0 i)$，则两者同时改为正号。若把空间动量降为 $P_j=-P^j$，则 $[K^i,P_j]=+i delta_(i j) H$。
 ]
 
 #exercise(count: false, subname: [1.8])[
@@ -1575,24 +1581,28 @@ $
 
   写 $B(J_i,J_j)=epsilon_(i j k)J_k+a_(i j)$。三维反对称张量必能写成 $a_(i j)=epsilon_(i j k)a_k$，因为
   $
-    a_k=1/2 epsilon_(k i j)a_(i j).
+    a_k=1/2 epsilon_(k i j)a_(i j)
   $
-  把 $J_k$ 改成 $J'_k=J_k+a_k$，左边不变，右边成为 $epsilon_(i j k)J'_k$。下文省去撇号。若 $B(J_i,H)=h_i$，则 $J_i,J_j,H$ 的 Jacobi 恒等式给出 $epsilon_(i j k)h_k=0$，因而 $h_k=0$。
+  把 $J_k$ 改成 $J'_k=J_k+a_k$，左边不变，右边成为 $epsilon_(i j k)J'_k$。下文省去撇号。若 $B(J_i,H)=h_i$，则 $J_i,J_j,H$ 的 Jacobi 恒等式
+  $
+    B(J_i,B(J_j,H))-B(J_j,B(J_i,H))=B(B(J_i,J_j),H)
+  $
+  给出 $epsilon_(i j k)h_k=0$，因而 $h_k=0$。
 
   *二　把推进和动量恢复为转动下的矢量*
 
   对 $X=K$ 和 $X=P$ 分别写 $B(J_i,X_j)=epsilon_(i j k) X_k+b_(i j)$。计算
   $
-    B(J_i,B(J_j,X_k))-B(J_j,B(J_i,X_k))=B(B(J_i,J_j),X_k).
+    B(J_i,B(J_j,X_k))-B(J_j,B(J_i,X_k))=B(B(J_i,J_j),X_k)
   $
   含 $X$ 的部分因通常的转动代数相消。常数部分满足
   $
-    epsilon_(j k l)b_(i l)-epsilon_(i k l)b_(j l)=epsilon_(i j l)b_(l k).
+    epsilon_(j k l)b_(i l)-epsilon_(i k l)b_(j l)=epsilon_(i j l)b_(l k)
   $
   取 $(i,j,k)=(1,2,3)$ 及其循环置换，得到
   $
     b_(11)+b_(22)=b_(33), quad b_(22)+b_(33)=b_(11), quad
-    b_(33)+b_(11)=b_(22).
+    b_(33)+b_(11)=b_(22)
   $
   故三个对角元全为零。取 $k=i$ 且 $i != j$，余下指标为 $l$，得到 $b_(i l)=-b_(l i)$。于是 $b_(i j)=epsilon_(i j k)b_k$。分别改定义 $X'_k=X_k+b_k$，就去掉了 $B(J_i,K_j)$ 和 $B(J_i,P_j)$ 中的全部中心项。
 
@@ -1601,9 +1611,9 @@ $
   此时带一个 $J$ 的 Jacobi 恒等式说明 $B(X,Y)$ 必须按两个输入的转动规律变换。中心项本身在转动下不变，所以它的系数只能是不变张量。具体地，对 $B(X_i,H)$ 的余项 $c_i$ 及 $B(X_i,Y_j)$ 的余项 $d_(i j)$ 有
   $
     epsilon_(l i k)c_k=0, quad
-    epsilon_(l i k)d_(k j)+epsilon_(l j k)d_(i k)=0 .
+    epsilon_(l i k)d_(k j)+epsilon_(l j k)d_(i k)=0
   $
-  第一式给 $c=0$。第二式表示 $R d R^T=d$。分别绕三根轴转 $pi$ 迫使非对角元为零，再转 $pi/2$ 迫使三个对角元相等。故 $d_(i j)=d delta_(i j)$。
+  第一式给 $c=0$。第二式表示 $R d R^TT=d$。分别绕三根轴转 $pi$ 迫使非对角元为零，再转 $pi/2$ 迫使三个对角元相等。故 $d_(i j)=d delta_(i j)$。
 
   - $B(K_i,H)$ 与 $B(P_i,H)$ 都没有剩余常矢量。
   - $B(K_i,K_j)$ 与 $B(P_i,P_j)$ 在 $i,j$ 下反对称，故不能含 $delta_(i j)$ 项。
@@ -1612,7 +1622,9 @@ $
   这样所有中心项都已消去。对生成元加常数只会给有限变换增添整体相位。这里处理的是无穷小代数，半整数自旋在 $2 pi$ 转动下的负号仍须用覆盖群解释。
 ]
 
-我们现在寻找由生成元构成、却不随参考系和原点变化的量。角动量依赖原点，纯平移会使
+#separator
+
+我们现在寻找*由生成元构成、却不随参考系和原点变化的量*。角动量依赖原点，纯平移会使
 $
   J^(rho sigma) -> J^(rho sigma) + a^rho P^sigma - a^sigma P^rho
 $
@@ -1633,9 +1645,12 @@ $
   vb(P) dot vb(J) = vb(P) dot vb(S)
 $
 这就给出*Pauli-Lubanski 算符*
-$
-  W^mu = 1/2 epsilon^(mu nu rho sigma) P_nu J_(rho sigma)
-$
+#definition(subname: [Pauli-Lubanski 算符])[
+  Pauli-Lubanski 算符是
+  $
+    W^mu = 1/2 epsilon^(mu nu rho sigma) P_nu J_(rho sigma)
+  $
+]
 有
 $
   W^0 = P_1 J_(2 3) + P_2 J_(3 1) + P_3 J_(1 2) = vb(P) dot vb(J)\
@@ -1663,12 +1678,12 @@ $
 $
 在$P_mu W^mu = 0$意味着$W^mu$在Minkowski意义下与四动量正交。$W^mu$也按四矢量变换
 $
-  W^mu -> Lambda^mu_nu W^nu
+  W^mu -> Lambda^mu_(" "nu) W^nu
 $
 单个没有内部自旋的经典质点的$W^mu = 0$，而有内部自旋的质点$W^mu != 0$。因此$W^mu$可以用来标记粒子的自旋。
 #newpara()
 
-Casimir算符，是与这个对称群的所有生成元都对易的算符，即进行任何这类对称变换，都不会改变 Casimir 的本征值。
+*Casimir算符*是与这个对称群的所有生成元都对易的算符，即进行任何这类对称变换，都不会改变 Casimir 的本征值。
 $
   [C, P^mu] = [C, J^(rho sigma)] = 0
 $
@@ -1680,7 +1695,7 @@ $
 $
   P^mu P_mu = H^2 - vb(P)^2 = M^2, W^mu W_mu = (W^0)^2 - vb(W)^2
 $
-因此，它们适合用来标记“不会因为换参考系而变成另一种”的物理属性。这里它们分别通向质量和自旋。
+因此，它们适合用来标记“不会因为换参考系而变成另一种”的物理属性。这里它们分别通向*质量和自旋*。
 
 总角动量随原点改变。把它同四动量作反对称收缩，平移引起的轨道部分消失。在有质量粒子的静止系，Pauli–Lubanski 矢量的空间部分便只含自旋，$P^2$ 和 $W^2$ 因而可分别用来区分质量和自旋。
 
@@ -1702,9 +1717,8 @@ $
 #solution[
   先说明“内部”的含义。这里取与 Poincaré 作用独立的连续内部对称性，保持时空坐标不变，并在具有相同质量和自旋的多重态上作用。把内部指标写成 $r$，
   $
-    V(theta) Psi_(p,sigma,r)&=sum_s D_(s r)(theta) Psi_(p,sigma,s), \
-    U(Lambda,a) Psi_(p,sigma,r)
-       &=sum_tau A_(tau sigma)(Lambda,a,p) Psi_(Lambda p,tau,r).
+       V(theta) Psi_(p,sigma,r) & =sum_s D_(s r)(theta) Psi_(p,sigma,s) \
+    U(Lambda,a) Psi_(p,sigma,r) & =sum_tau A_(tau sigma)(Lambda,a,p) Psi_(Lambda p,tau,r)
   $
   第一式的 $D$ 不依赖 $p,sigma$，第二式的 $A$ 不依赖 $r$。因此两种次序都得到 $sum_(s,tau) D_(s r) A_(tau sigma) Psi_(Lambda p,tau,s)$，从而 $U V=V U$。取 $V=1+i theta^a Q_a+ dots$，先比较 $theta^a$ 一次项，再展开 $U$，有
   $
@@ -1715,14 +1729,25 @@ $
   多粒子态上逐个因子相同。这里使用了内部变换与时空作用相互独立的前提。单凭 $[H,Q_a]=0$ 不能推出全部结论，例如角动量也可以守恒，却会旋转动量。
 ]
 
+#separator
+
 一般说生成元算符$Q_a$之间不一定相互对易，我们考虑它其中的一个相互对易的子部分$Q_overline(a)$它们和能量动量算符之间可以有共同本征态。我们将单粒子态定义为它们的本征态$Psi_(p,sigma)$
 $
   P^mu Psi_(p, sigma) = p^mu Psi_(p, sigma)\
   Q_overline(a) Psi_(p, sigma) = q_overline(a) Psi_(p, sigma)
 $
-其中$p^µ$和$q_overline(a)$是能量动量和内部对称性生成元的本征值，$sigma$是其他的量子数。我们称$p^µ$为四动量，$q_overline(a)$为内部对称性量子数。
+其中$p^mu$和$q_overline(a)$是能量动量和内部对称性生成元的本征值，$sigma$是其他的量子数。我们称$p^mu$为四动量，$q_overline(a)$为内部对称性量子数。
 
-我们把$σ$取纯分立值的态定义为单粒子态。
+*我们把$sigma$取纯分立值的态定义为单粒子态。*
+
+#definition(subname: [单粒子态])[
+  *单粒子态*是能量动量算符和内部对称性生成元的本征态
+  $
+    P^mu Psi_(p, sigma) = p^mu Psi_(p, sigma)\
+    Q_overline(a) Psi_(p, sigma) = q_overline(a) Psi_(p, sigma)
+  $
+  其中$p^mu$和$q_overline(a)$是能量动量和内部对称性生成元的本征值，$sigma$是其他的量子数。我们称$p^mu$为四动量，$q_overline(a)$为内部对称性量子数。
+]
 
 #note(subname: [为什么单粒子态要选为能动量算符的本征态？])[
   - 能量本征态
@@ -1753,20 +1778,19 @@ $
 在纯时空平移下
 $
   U(1, a) Psi_(p, sigma) = e^(i a^mu P_mu) Psi_(p, sigma) = e^(i a^mu p_mu) Psi_(p, sigma)
-$
+$<text.red>
 其中$e^(i a^mu P_mu)$是时空平移的幺正算符，$e^(i a^mu p_mu)$是其在动量表象下的表示。物理意义是平面波的相位随时空平移而改变。
 
 Casimir算符
 $
   P^mu P_mu Psi_(p, sigma) = p^mu p_mu Psi_(p, sigma) = M^2 Psi_(p, sigma)
 $
-质量参数$M^2$在这里是作为Lorentz群的Casimir算符$P^2$的本征值。它是一个标量，和参考系无关。我们称$M^2$为单粒子态的质量平方，这是质壳条件中的$M$。
+质量参数$M^2$在这里是作为Lorentz群的Casimir算符$P^2$的本征值。它是一个标量，和参考系无关。我们称*$M^2$为单粒子态的质量平方*，这是质壳条件中的$M$。
 
-#block(sticky:true)[
+
 === 时空转动与动量类
 
 纯时空转动变换$U(Lambda, 0)$是可以连续变形到单位变换的变换。它只能是幺正算符，不可能是反幺正算符。
-]
 
 定义由$Lambda$和$a^mu = 0$导致的纯时空转动变换算符为$U(Lambda) = U(Lambda, 0)$。它是幺正算符，满足
 $
@@ -1780,8 +1804,10 @@ $]
 从而$U(Lambda) Psi_(p, sigma)$是四动量$P^mu$的本征值为$Lambda p$的态，这也说明单粒子态有运动的方向。一般写作
 $
   U(Lambda) Psi_(p, sigma) = sum_(sigma') C_(sigma' sigma)(Lambda, p) Psi_(Lambda p, sigma')
-$
+$<text.red>
 #newpara()
+==== 参考动量与小群
+
 给定一个四动量$k^mu$，考虑所有能由Lorentz变换得到的动量
 $
   cal(O)_k = {Lambda k | Lambda in "SO"^+(1, 3)}
@@ -1800,10 +1826,10 @@ $
   证明 $p^2=g_(mu nu)p^mu p^nu$ 及 $p^0$ 的符号在 Lorentz 变换下不变，并证明具有相同 $p^2$ 和能量符号的动量能相互变换。指出成立的范围。
 ]
 #solution[
-  对任意 Lorentz 变换有 $(Lambda p)^2=p^T Lambda^T g Lambda p=p^2$。以下对时空取向保持的连通群讨论轨道。对任意非零的未来类时或类光动量，$p^0>=abs(vb(p))$ 且 $p^0>0$。沿用第 3 题的估计，
+  对任意 Lorentz 变换有 $(Lambda p)^2=p^TT Lambda^TT g Lambda p=p^2$。以下对时空取向保持的连通群讨论轨道。对任意非零的未来类时或类光动量，$p^0>=abs(vb(p))$ 且 $p^0>0$。沿用第 3 题的估计，
   $
     (Lambda p)^0 >=
-    [Lambda^0_(" "0)-sqrt((Lambda^0_(" "0))^2-1)]p^0>0.
+    [Lambda^0_(" "0)-sqrt((Lambda^0_(" "0))^2-1)]p^0>0
   $
   过去指向的情况用 $-p$ 即得。若允许几何时间反射，能量分量可以变号。
 
@@ -1812,7 +1838,7 @@ $
   先旋转使 $vb(p)=(0,0,r)$，再用
   $
     p'^0=gamma(p^0-v r), quad p'^3=gamma(r-v p^0), quad
-    gamma=(1-v^2)^(-1/2).
+    gamma=(1-v^2)^(-1/2)
   $
   + *类时*　取 $v=r/p^0$，有 $abs(v)<1$。结果为 $(op("sgn")(p^0)M,0,0,0)$，其中 $M=sqrt(p^2)$。
   + *非零类光*　对正能态 $r=p^0$，变换后 $p'^0=p'^3=e^(-chi)r$，$v=tanh chi$。取 $chi=ln(r/kappa)$ 即得 $(kappa,0,0,kappa)$。负能态对 $-p$ 用同一构造。
@@ -1822,11 +1848,13 @@ $
   若 $L_p k=p$、$L_q k=q$，则 $q=L_q L_p^(-1)p$。这同时给出变换的存在性及构造。
 ]
 
+#separator
+
 每类动量中引入基本参考动量$k^mu$，使这类动量中任意动量都可以由此参考动量通过某个Lorentz变换得到
 $
   p^mu = L^mu_(" "nu) k^nu
 $
-$L^mu_(" "nu)$是一个Lorentz变换矩阵，它将参考动量$k^mu$变换为任意动量$p^mu$。不同的动量类对应不同的基本参考动量$k^mu$，从而可以用这些参考动量来标记单粒子态的不同种类。
+*$L^mu_(" "nu)$*是一个Lorentz变换矩阵，它将参考动量$k^mu$变换为任意动量$p^mu$。不同的动量类对应不同的基本参考动量$k^mu$，从而可以用这些参考动量来标记单粒子态的不同种类。
 - $p^2 = M^2 > 0, p^0 > 0$：$k^mu = (M, 0, 0, 0)$
 - $p^2 = M^2 > 0, p^0 < 0$：$k^mu = (-M, 0, 0, 0)$
 - $p^2 = 0, p^0 > 0$：$k^mu = (kappa, 0, 0, kappa)$ $kappa$是频率
@@ -1834,9 +1862,17 @@ $L^mu_(" "nu)$是一个Lorentz变换矩阵，它将参考动量$k^mu$变换为�
 - $p^2 = - N^2 < 0$：$k^mu = (0, 0, 0, N)$
 - $p^mu = 0$：$k^mu = (0, 0, 0, 0)$
 
+#definition(subname: [基本参考动量])[
+  对于每类动量，选取一个基本参考动量$k^mu$，使这类动量中任意动量都可以由此参考动量通过某个Lorentz变换得到
+  $
+    p^mu = L^mu_(" "nu) k^nu
+  $
+  不同的动量类对应不同的基本参考动量$k^mu$，从而可以用这些参考动量来标记单粒子态的不同种类。
+]
+
 对每种$k^mu$，研究使它不变的子Lorentz变换的集合
 $
-  W^mu_(" "nu) k^nu = k^mu
+  W^mu_("  "nu) k^nu = k^mu
 $
 的$W$形成群
 - 存在单位变换$I$，使得$I k = k$
@@ -1853,7 +1889,7 @@ $
 - $p^2 = M^2 > 0, p^0 > 0$：产生3个空间坐标之间的所有转动变换和空间反射变换
   - 描述它的连续对称性是$"SO"(3)$
     $
-      W^mu_(" "nu) k^nu = k^mu
+      W^mu_("  "nu) k^nu = k^mu
     $
     由于$k$只有第零分量非零
     $
@@ -1876,7 +1912,7 @@ $
     $
     空间部分的度规条件
     $
-      R^T R = I
+      R^TT R = I
     $
     限定在固有Lorentz变换下，$det R = 1$，从而$R in "SO"(3)$。这就是旋转群。
 - $p^2 = M^2 > 0, p^0 < 0$：产生3个空间坐标之间的所有转动变换和空间反射变换
@@ -1889,6 +1925,8 @@ $
   - 描述它的连续对称性是$"SO"(2,1)$
 - $p^mu = 0$：产生3个空间坐标和1个时间坐标之间的所有转动变换（包括空间反射变换）
   - 描述它的连续对称性是$"SO"(3,1)$即Lorentz群本身
+
+==== 单粒子态的Lorentz变换
 
 刚才说明*单粒子态按动量进行分类*
 $
@@ -1904,7 +1942,7 @@ $
   单粒子态$Psi_(p, sigma)$在Lorentz变换下的变换规律为
   $
     U(Lambda) Psi_(p, sigma) = sum_(sigma') C_(sigma' sigma) (Lambda, p) Psi_(Lambda p, sigma')
-  $
+  $<text.red>
   其中$U(Lambda)$是Lorentz变换的幺正算符，$C_(sigma' sigma) (Lambda, p)$是变换矩阵，它的结构由Little Group W决定。对于不同的动量类，Little Group W不同，从而$C_(sigma' sigma) (Lambda, p)$的结构也不同。
 ]
 
@@ -1960,7 +1998,7 @@ $
       U(Lambda) Psi_(p, sigma) & = sum_(sigma') C_(sigma' sigma) (Lambda, p) Psi_(Lambda p, sigma') \
   C_(sigma' sigma) (Lambda, p) & = sqrt(p^0/k^0) lambda_(sigma) delta_(sigma' sigma), abs(lambda_(sigma)) = 1 \
 $
-我们就约定用参考动量态定义一般动量态
+我们就约定*用参考动量态定义一般动量态*
 $
   U(L(p)) Psi_(k, sigma) &= sum_sigma' C_(sigma' sigma) (L(p), k) Psi_(p, sigma') = lambda_sigma sqrt(p^0/k^0) Psi_(p, sigma) \
 $
@@ -1982,7 +2020,7 @@ $ <text.red>
   定义一般动量态为
   $
     Psi_(p,sigma) = sqrt(k^0/p^0) U(L(p)) Psi_(k, sigma) = N(p) U(L(p)) Psi_(k, sigma)
-  $
+  $<text.red>
 ]
 #newpara()
 
@@ -1997,77 +2035,87 @@ $
 $L^(-1)(Lambda p)Lambda L(p)$使得参考动量$k$不变的Lorentz变换$W$，从而
 $
   W(Lambda, p) = L^(-1) (Lambda p) Lambda L(p)
-$ <text.maroon>
+$ <text.red>
 是使参考动量$k$保持不变的Lorentz变换。它是Little Group W的一个元素。于是
 $
   U(W) Psi_(k, sigma) = sum_(sigma') D_(sigma' sigma) (W, k) Psi_(k, sigma')\
-$
+$<text.red>
+#theorem(subname: [小群$W$的表示])[
+  使得参考动量$k$不变的Lorentz变换$W$可以写成
+  $
+    W(Lambda, p) = L^(-1) (Lambda p) Lambda L(p)
+  $
+  即
+  $
+    L^(-1)(Lambda p)Lambda L(p) k = k
+  $
+  其中$L$是把参考动量$k$变换为任意动量$p$的Lorentz变换。
+]
 
-#block(breakable: false, sticky: true)[
 #exercise(count: false, subname: [1.11])[
   对保持 $k$ 不变的 $W,overline(W)$，证明
   $
     D_(sigma' sigma)(overline(W) W)
-    =sum_tau D_(sigma' tau)(overline(W))D_(tau sigma)(W).
+    =sum_tau D_(sigma' tau)(overline(W))D_(tau sigma)(W)
   $
 ]
-]
+
 #solution[
   在覆盖群上选用普通表示。因 $W k=overline(W)k=k$，两次变换之间只须对自旋或螺旋度标签求和，
   $
-    U(overline(W))U(W) Psi_(k,sigma)
-    &=sum_tau D_(tau sigma)(W) U(overline(W)) Psi_(k,tau) \
-    &=sum_(sigma',tau) D_(sigma' tau)(overline(W)) D_(tau sigma)(W) Psi_(k,sigma').
+    U(overline(W))U(W) Psi_(k,sigma) & =sum_tau D_(tau sigma)(W) U(overline(W)) Psi_(k,tau) \
+                                     & =sum_(sigma',tau) D_(sigma' tau)(overline(W)) D_(tau sigma)(W) Psi_(k,sigma')
   $
   左边等于 $U(overline(W) W) Psi_(k,sigma)$。对相同的参考态基比较系数即得。若直接在转动群上处理半整数自旋而没有指定提升，乘法可能还差整体相位。
 ]
 
-#newpara()
-#block(breakable: false)[
+#separator
+
 因此Lorentz变换为
 $
   U(Lambda) Psi_(p, sigma) &= N(p) U(L(Lambda p)) U(W(Lambda, p)) Psi_(k, sigma) = N(p) U(L(Lambda p)) sum_(sigma') D_(sigma' sigma) (W(Lambda, p)) Psi_(k, sigma')\
   &= (N(p) / N(Lambda p)) sum_(sigma') D_(sigma' sigma) (W(Lambda, p), k) Psi_(Lambda p, sigma')
-$
-]
+$<text.red>
+
 这意味着$C_(sigma' sigma) (Lambda, p)$矩阵的结构由Little Group W的表示$D_(sigma' sigma) (W(Lambda, p), k)$和$N(p)$的选择决定。$N(p)$是一个归一化因子，它可以通过选择态的归一化来确定。
 
 #theorem(subname: [$C(Lambda,p)$可以化成小群表示])[
   $C(Lambda, p)$矩阵可以化成Little Group W的表示$D_(sigma' sigma) (W(Lambda, p), k)$和归一化因子$N(p)$的乘积
   $
     C_(sigma' sigma) (Lambda, p) = (N(p) / N(Lambda p)) D_(sigma' sigma) (W(Lambda, p), k)
-  $
+  $<text.red>
 ]
 
 #exercise(count: false, subname: [1.12])[
-  设参考态满足 $braket(Psi_(k',sigma'),Psi_(k,sigma))=delta^3 (vb(k)'-vb(k))delta_(sigma' sigma)$。证明取 $Psi_(p,sigma)=N(p) U(L(p)) Psi_(k,sigma)$、$N(p)=sqrt(k^0/p^0)$ 时，所有正能单粒子态都有同样的三维 $delta$ 归一化。
+  设参考态满足 $braket(Psi_(k',sigma'), Psi_(k,sigma))=delta^3 (vb(k)'-vb(k))delta_(sigma' sigma)$。证明取 $Psi_(p,sigma)=N(p) U(L(p)) Psi_(k,sigma)$、$N(p)=sqrt(k^0/p^0)$ 时，所有正能单粒子态都有同样的三维 $delta$ 归一化。
 ]
 #solution[
+
   *一　求壳上体积元的 Jacobian*
 
   正能壳上的四维不变积分给出
   $
-    dd(p,4) theta(p^0) delta(p^2-M^2)
-      = (dd(p,3))/(2 E_p), quad
-    abs(det((partial vb(p))/(partial vb(k))))=p^0/k^0 .
+    dd(p, 4) theta(p^0) delta(p^2-M^2)
+    = (dd(p, 3))/(2 E_p), quad
+    abs(det((partial vb(p))/(partial vb(k))))=p^0/k^0
   $
   这里求导时对邻近动量使用*同一个*固定 Lorentz 变换 $L$。取 $p=L k$，$k'=L^(-1)p'$。由变量替换
   $
-    delta^3 (vb(k)'-vb(k))=(p^0)/(k^0) delta^3 (vb(p)'-vb(p)).
+    delta^3 (vb(k)'-vb(k))=(p^0)/(k^0) delta^3 (vb(p)'-vb(p))
   $
+  #newpara()
   *二　将两端一起变回参考系*
 
   固定 $L=L(p)$，对 $p'$ 附近的自旋基先用同一个 $U(L)$ 输运。在 $p'=p$ 处它与标准基一致。若别处改用 $L(p')$，两组基差一个随动量变化的小群幺正矩阵，在 $delta$ 函数的支集上该矩阵为单位矩阵。于是
   $
-    braket(Psi_(p',sigma'),Psi_(p,sigma))
-     &=N(p')^* N(p) delta^3 (vb(k)'-vb(k))delta_(sigma' sigma) \
-     &=abs(N(p))^2 (p^0)/(k^0) delta^3 (vb(p)'-vb(p))delta_(sigma' sigma).
+    braket(Psi_(p',sigma'), Psi_(p,sigma)) & =N(p')^* N(p) delta^3 (vb(k)'-vb(k))delta_(sigma' sigma) \
+                                           & =abs(N(p))^2 (p^0)/(k^0) delta^3 (vb(p)'-vb(p))delta_(sigma' sigma)
   $
   取正实的 $N(p)=sqrt(k^0/p^0)$ 正好消掉 Jacobian。连续谱的等式按波包理解，不能把两个不同动量的变换直接当作互逆，也无需给 $delta^3 (0)$ 赋数值。
 
   相应地，$U(Lambda)$ 作用于归一化的动量态时，外面出现
   $
-    N(p)/N(Lambda p)=sqrt((Lambda p)^0/p^0).
+    N(p)/N(Lambda p)=sqrt((Lambda p)^0/p^0)
   $
   这两个平方根互相呼应。把基矢改成 $sqrt(2E_p) Psi_(p,sigma)$ 就得到常见的协变归一化。
 ]
@@ -2078,27 +2126,28 @@ $
 #solution[
   取与恒等元连通的小群元素。由 $U(W)$ 幺正，同时变换内积两端，
   $
-    braket(Psi_(k',sigma'),Psi_(k,sigma))
-      &=braket(U(W)Psi_(k',sigma'),U(W)Psi_(k,sigma)) \
-      &= delta^3 (vb(k)'-vb(k))sum_tau
-         D_(tau sigma')(W)^* D_(tau sigma)(W).
+    braket(Psi_(k',sigma'), Psi_(k,sigma)) & =braket(U(W)Psi_(k',sigma'), U(W)Psi_(k,sigma)) \
+                                           & = delta^3 (vb(k)'-vb(k))sum_tau
+                                             D_(tau sigma')(W)^* D_(tau sigma)(W)
   $
   第二行按分布的系数比较。因为 $W k=k$，第 12 题的 Jacobian 在 $k$ 处为一。也可用同一个窄波包归一化后取极限。由此
   $
-    (D^dagger D)_(sigma' sigma)=delta_(sigma' sigma).
+    (D^dagger D)_(sigma' sigma)=delta_(sigma' sigma)
   $
   第 11 题又给出 $D(W^(-1))D(W)=D(I)=I$，所以 $D^dagger (W)=D(W^(-1))=D^(-1)(W)$。注意动量表象中保概率的 $D(W)$ 与第二章在场分量上作用的有限维 Lorentz 矩阵所作用的空间不同。
 ]
+
+#separator
 
 最终得到*单粒子态在时空转动和时空平移联合变换下的行为*：
 - 时空转动
   $
     U(Lambda, 0) Psi_(p, sigma) = sqrt((Lambda p)^0 / p^0) sum_(sigma') D_(sigma' sigma) (W(Lambda, p), k) Psi_(Lambda p, sigma')
-  $
+  $<text.red>
 - 时空平移
   $
     U(1, a) Psi_(p, sigma) = e^(i a_mu p^mu) Psi_(p, sigma)
-  $
+  $<text.red>
 - 时空转动和时空平移联合变换
   $
     T(overline(Lambda), overline(a)) T(Lambda, a) = T(overline(Lambda) Lambda, overline(Lambda) a + overline(a))
@@ -2154,6 +2203,8 @@ $
 
 ==== 有质量的正能单粒子态
 
+===== 有质量的正能单粒子态的参考动量与$L(p)$
+
 对于有质量的正能单粒子态，参考动量为
 $
   k^mu = (M, 0, 0, 0)
@@ -2195,7 +2246,7 @@ $
 从而
 $
   L(p) & = R(vu(p)) B(abs(vb(p))) R^(-1) (vu(p)) = mat(1, O; O, R_3) B mat(1, O; O, R_3^TT) \
-       & = mat(gamma, sqrt(gamma^2 - 1) hat(p)^TT; sqrt(gamma^2 - 1) hat(p), I + (gamma - 1) hat(p) hat(p)^T) \
+       & = mat(gamma, sqrt(gamma^2 - 1) hat(p)^TT; sqrt(gamma^2 - 1) hat(p), I + (gamma - 1) hat(p) hat(p)^TT) \
 $
 最终矩阵只依赖$vu(p)$，不再依赖横向基$vb(a),vb(b)$；也就是说，虽然把$z$轴转到$vu(p)$的旋转并不唯一，但
 $
@@ -2205,7 +2256,7 @@ $
 #theorem(subname: [有质量的正能单粒子态的Lorentz变换$L(P)$的约定])[
   $L(p)$是从参考动量$k^mu$到任意动量$p^mu$的Lorentz变换矩阵，它是一个纯boost变换，沿着$vb(p)$方向，不附加额外空间旋转。
   $
-    L(p) = R(vu(p)) B(abs(vb(p))) R^(-1) (vu(p)) &= mat(gamma, sqrt(gamma^2 - 1) hat(p)^TT; sqrt(gamma^2 - 1) hat(p), I + (gamma - 1) hat(p) hat(p)^T)\
+    L(p) = R(vu(p)) B(abs(vb(p))) R^(-1) (vu(p)) &= mat(gamma, sqrt(gamma^2 - 1) hat(p)^TT; sqrt(gamma^2 - 1) hat(p), I + (gamma - 1) hat(p) hat(p)^TT)\
     &=mat(E/M, vb(p)^TT/M; vb(p)/M, I + (vb(p) vb(p)^TT/(M^2 + M E))), E=p^0
   $
   它既满足$L(p)k=p$，又只混合时间与$vb(p)$方向，横向分量不变。事实上这样的选法并不唯一，但不同的选法只会在横向分量上附加一个旋转，这个旋转不影响$L(p)$的定义。
@@ -2216,27 +2267,28 @@ $
   $
     L^i_(" "j)=delta_(i j)+(gamma-1)n_i n_j, quad
     L^i_(" "0)=L^0_(" "i)=n_i sqrt(gamma^2-1), quad
-    L^0_(" "0)=gamma .
+    L^0_(" "0)=gamma
   $
-  证明 $L^T g L=g$ 和 $p_mu L^mu_(" "nu)=k_nu$。
+  证明 $L^TT g L=g$ 和 $p_mu L^mu_(" "nu)=k_nu$。
 ]
 #solution[
-  令 $s=sqrt(gamma^2-1)$，$A=I+(gamma-1)n n^T$。投影 $n n^T$ 的平方等于自身，所以 $A n=gamma n$，$A^2=I+s^2 n n^T$。按时间、空间分块写为
+  令 $s=sqrt(gamma^2-1)$，$A=I+(gamma-1)n n^TT$。投影 $n n^TT$ 的平方等于自身，所以 $A n=gamma n$，$A^2=I+s^2 n n^TT$。按时间、空间分块写为
   $
-    L=mat(gamma,s n^T;s n,A), quad
-    L^T g L=mat(
-      gamma^2-s^2,s n^T (gamma I-A);
-      s (gamma I-A)n,s^2 n n^T-A^2
-    )=g .
+    L=mat(gamma, s n^TT; s n, A), quad
+    L^TT g L=mat(
+      gamma^2-s^2, s n^TT (gamma I-A);
+      s (gamma I-A)n, s^2 n n^T-A^2
+    )=g
   $
   同时 $L k=(M gamma,M s n)=(E_p,vb(p))=p$。故
   $
-    p^T g L=k^T L^T g L=k^T g .
+    p^TT g L=k^TT L^TT g L=k^TT g
   $
   这就是第二个指标式。沿 $n$ 方向，时间与平行分量混合，两个横向分量不动。$vb(p)=0$ 时用 $(gamma-1)n_i n_j=p^i p^j/[M(E_p+M)]$ 取连续极限，$L=I$。
 ]
 
-#newpara()
+===== 有质量的正能单粒子态的小群元素$W(Lambda, p)$
+
 前面的讨论我们有小群元素
 $
   W(Lambda, p) = L^(-1) (Lambda p) Lambda L(p)\
@@ -2334,13 +2386,13 @@ $
 $
   mat(
     gamma', sqrt(gamma'^2 - 1) hat(p')^TT;
-    sqrt(gamma'^2 - 1) hat(p'), I + (gamma' - 1) hat(p') hat(p')^T
+    sqrt(gamma'^2 - 1) hat(p'), I + (gamma' - 1) hat(p') hat(p')^TT
   ) mat(p^0; vu(p) p^0) = mat(p''^0; vu(p'') p''^0)
 $
 则
 $
-          p''^0 & = gamma' p^0 + sqrt(gamma'^2 - 1) hat(p')^T vu(p) p^0 \
-  vu(p'') p''^0 & = sqrt(gamma'^2 - 1) hat(p') p^0 + (I + (gamma' - 1) hat(p') hat(p')^T) vu(p) p^0
+          p''^0 & = gamma' p^0 + sqrt(gamma'^2 - 1) hat(p')^TT vu(p) p^0 \
+  vu(p'') p''^0 & = sqrt(gamma'^2 - 1) hat(p') p^0 + (I + (gamma' - 1) hat(p') hat(p')^TT) vu(p) p^0
 $
 一般作为纯boost的$L$
 $
@@ -2537,6 +2589,9 @@ $
   $
 
 ]
+#newpara()
+
+===== 有质量的正能单粒子态的标签
 
 *至此我们已经研究清楚了具体的$W(Lambda, p)$。*下面我们研究这个旋转进入某一份自旋表示后，怎样成为真正作用于$sigma$标签的矩阵$D^((j))(W)$。
 
@@ -2578,6 +2633,17 @@ $
   - (J^((j))_23 plus.minus i J^((j))_31)_(sigma' sigma) = (J^((j))_1 plus.minus i J^((j))_2)_(sigma' sigma) = delta_(sigma', sigma plus.minus 1) sqrt((j minus.plus sigma)(j plus.minus sigma + 1))
 $]
 事实上是升降算符，其中$sigma = j, j - 1, ..., -j$，$J^((j))_i$是自旋$j$的角动量算符。
+
+在参考动量态下，$sigma$就是自旋$j$的第三分量的本征值
+$
+        J^3 Psi_(k, sigma) & = sigma Psi_(k, sigma) \
+  J^mu J_mu Psi_(k, sigma) & = j(j + 1) Psi_(k, sigma)
+$
+在一般动量下
+$
+  U(L(p)) J^3 U^(-1) (L(p)) Psi_(p, sigma) = sigma Psi_(p, sigma)
+$
+$sigma$ 表示按照选定的标准Lorentz推进退回静止系后，自旋在选定$z$轴上的投影。
 
 #theorem(subname: [有质量正能单粒子态的自旋表示])[
   对于有质量的正能单粒子态，其自旋表示可以由三维空间的旋转群$"SO"(3)$的不可约表示来描述。
@@ -2667,32 +2733,31 @@ $
   静止动量 $k=(M,vb(0))$ 在空间转动下不变。选用与 $U(R_z (theta))=exp(-i theta J^3)$ 对应的轴角约定。从小群表示选取 $J^((j),3)$ 对角的基，
   $
     U(R_z (theta)) Psi_(k,sigma)
-      =sum_tau D^((j))_(tau sigma)(R_z (theta)) Psi_(k,tau)
-      =e^(-i theta sigma)Psi_(k,sigma).
+    =sum_tau D^((j))_(tau sigma)(R_z (theta)) Psi_(k,tau)
+    =e^(-i theta sigma)Psi_(k,sigma)
   $
   两边在 $theta=0$ 求导得 $J^3 Psi_(k,sigma)=sigma Psi_(k,sigma)$。下面只写 $ket(sigma)$。令 $J_±=J^1 plus.minus i J^2$，从角动量代数有
   $
     [J^3,J_±]=plus.minus J_±, quad
-    J^3 J_± ket(sigma)=(sigma plus.minus 1) J_± ket(sigma).
+    J^3 J_± ket(sigma)=(sigma plus.minus 1) J_± ket(sigma)
   $
   所以 $J_±$ 的结果若非零，必落到相邻本征空间。又因 $(J_±)^dagger=J_∓$，
   $
-    J_∓ J_±&=vb(J)^2-(J^3)^2 minus.plus J^3, \
-    norm(J_± ket(sigma))^2
-      &=j(j+1)-sigma^2 minus.plus sigma
-       =(j minus.plus sigma)(j plus.minus sigma+1).
+                   J_∓ J_± & =vb(J)^2-(J^3)^2 minus.plus J^3, \
+    norm(J_± ket(sigma))^2 & =j(j+1)-sigma^2 minus.plus sigma
+                             =(j minus.plus sigma)(j plus.minus sigma+1)
   $
   选取相邻基矢的相对相位使升降系数非负，
   $
     (J^1 plus.minus i J^2) Psi_(k,sigma)
-      =sqrt((j minus.plus sigma)(j plus.minus sigma+1))
-       Psi_(k,sigma plus.minus 1).
+    =sqrt((j minus.plus sigma)(j plus.minus sigma+1))
+    Psi_(k,sigma plus.minus 1)
   $
   最上端 $sigma=j$ 不能再升，最下端 $sigma=-j$ 不能再降，中间步长为一，给出 $2j+1$ 个取值。对运动中的态，$sigma$ 随标准推进从参考系带过去，一般不能把它直接当作实验室 $J^3$ 的本征值。
 ]
 
 #newpara()
-所以有质量的正能单粒子态的Casimir算符
+所以有质量的正能单粒子态的*Casimir算符*
 #text(size: 11.5pt)[$
   W^mu &= 1/2 epsilon^(mu nu rho sigma) P_nu J_(rho sigma)=1/2 epsilon^(mu nu rho sigma) (J_(rho sigma) P_nu - i g_(nu rho) P_sigma + i g_(nu sigma) P_rho) = 1/2 epsilon^(mu nu rho sigma) J_(rho sigma) P_nu
 $]
@@ -2729,14 +2794,14 @@ $
   - 其Casimir算符$P^mu P_mu$的本征值为
     $
       P^mu P_mu Psi_(p,sigma) = M^2 Psi_(p, sigma)
-    $ <text.maroon>
+    $ <text.red>
   - 其Casimir算符$W^mu W_mu$的本征值为
     $
       W^mu W_mu Psi_(p,sigma) = - M^2 j (j + 1) Psi_(p, sigma)
-    $ <text.maroon>
+    $ <text.red>
     在静止系中，$W^2=-M^2 vb(J)^2$。$W^2$ 是 Lorentz 不变量，故在任意动量的态上有相同的本征值。
 
-    因此 $M,j$ 标记有质量粒子的不可约表示，$p,sigma$ 标记其中的态。
+    *因此 $M,j$ 标记有质量粒子的不可约表示，$p,sigma$ 标记其中的态。*
 ]
 最终可以得到*完整的单粒子态变换规律*，把时空平移也加回来，并把此前省略的其他固定标签记为$alpha$，最终公式是
 $
@@ -2750,7 +2815,21 @@ $
 
 沿两个不共线的方向先后推进，与从静止系直接推进到同一末动量相比，随粒子运动的坐标轴一般相差一个转动。这就是 Wigner 转动。
 
+#note(subname: [Poincaré 群和相对论单粒子理论])[
+  #three-line-table[
+    | 普通角动量理论 | 相对论单粒子理论 |
+    |---|---|
+    | 旋转群 | Poincaré 群 |
+    | Casimir 算符 $J^mu J_mu$ | Casimir 算符 $P^mu P_mu, W^mu W_mu$ |
+    | 表示由 $j$ 标记 | 有质量正能表示由 $M,j$ 标记 |
+    | 基底态由 $m$ 标记 | 基底态由 $p,sigma$ 标记 |
+    | 旋转混合不同的 $m$ | 洛伦兹变换改变 $p$，并可能混合不同的 $sigma$ |
+  ]
+]
+
 ==== 无质量的正能单粒子态
+
+===== 无质量的正能单粒子态的参考动量与$L(p)$
 
 对无质量的正能单粒子态，参考动量为
 $
@@ -2864,6 +2943,9 @@ $
   确保$L(p) k = p$。
 ]
 #newpara()
+
+===== 无质量的正能单粒子态的Lorentz变换诱导的小群元素
+
 从而
 $
   Lambda q' = (sqrt(gamma^2 - 1) q^0/p^0 + gamma q^3/p^0) Lambda P + Lambda mat(1/u (q^0-q^3); q^1 vb(a) + q^2 vb(b))
@@ -2983,7 +3065,7 @@ $
 
 事实上$S$保持Minkowski间距
 $
-  mat(t'; x'; y'; z')^TT = mat(1 + zeta, alpha, beta, - zeta; alpha, 1, 0, -alpha; beta, 0, 1, -beta; zeta, alpha, beta, 1 - zeta) mat(t; x; y; z) = mat(t + alpha x + beta y - zeta (t + z); x + alpha (t - z); y + beta (t - z); z + alpha x + beta y + zeta (t + z))
+  mat(t'; x'; y'; z') = mat(1 + zeta, alpha, beta, - zeta; alpha, 1, 0, -alpha; beta, 0, 1, -beta; zeta, alpha, beta, 1 - zeta) mat(t; x; y; z) = mat(t + alpha x + beta y - zeta (t + z); x + alpha (t - z); y + beta (t - z); z + alpha x + beta y + zeta (t + z))
 $
 引入
 $
@@ -3186,6 +3268,8 @@ $alpha, beta$是与$vb(p)$垂直的矢量$vb(a),vb(b)$在经过Lorentz变换$Lam
   numbering: none,
 )
 
+===== 无质量的正能单粒子态的标记
+
 最后我们从小群矩阵推导其生成元和代数。
 
 考虑
@@ -3304,14 +3388,14 @@ $
 $
 一份固定的螺旋度不可约表示，在每一个固定动量处是一维的。
 
-#block(breakable: false)[
-  #theorem(subname: [无质量正能单粒子态的螺旋度不可约表示])[
-    对无质量的正能单粒子态，螺旋度$sigma$是沿运动方向的角动量投影，螺旋度不可约表示是由固定螺旋度$sigma$的态组成的。
-    $
-      U(Lambda) Psi_(p,sigma) = sqrt((Lambda p)^0/p^0) e^(i theta sigma) Psi_(Lambda p, sigma)
-    $ <text.maroon>
-  ]
+
+#theorem(subname: [无质量正能单粒子态的螺旋度不可约表示])[
+  对无质量的正能单粒子态，螺旋度$sigma$是沿运动方向的角动量投影，螺旋度不可约表示是由固定螺旋度$sigma$的态组成的。
+  $
+    U(Lambda) Psi_(p,sigma) = sqrt((Lambda p)^0/p^0) e^(i theta sigma) Psi_(Lambda p, sigma)
+  $ <text.red>
 ]
+
 
 #newpara()
 
@@ -3656,7 +3740,7 @@ $
   $
   从而$sigma$必须是整数和半整数。
 
-#block(breakable: false)[
+
   #theorem(subname: [Poincaré群的拓扑性质])[
     连通的Poincaré群$cal(P)_+^arrow.t = "ISO"^+(1,3)$在拓扑上同胚于
     $
@@ -3664,7 +3748,7 @@ $
     $
     其中$RR^4$是平移空间，$RR^3$是boost空间，$S_3\/ZZ_2$是旋转空间。由于$S_3\/ZZ_2$是双连通的，量子态可以形成射影表示，允许自旋为整数和半整数。
   ]
-]
+
 #newpara()
 
 最后我们总结*有质量的正能单粒子态与无质量的正能单粒子态的差别*。
@@ -4233,51 +4317,50 @@ $
   其中$zeta_sigma$和$e^(plus.minus i pi sigma)$是与$sigma$相关的相位，$e^(i phi)$是与动量方向相关的相位。
 ]
 
-#block(breakable: false)[
-  #figure(
-    table(
-      columns: 3,
-      table.header([比较项目], [空间反射 $P$], [时间反演 $T$]),
-      [几何变换], [$(t, vb(x)) -> (t, -vb(x))$], [$(t, vb(x)) -> (-t, vb(x))$],
-      [几何矩阵], [$cal(P) = diag(1, -1, -1, -1)$], [$cal(T) = diag(-1, 1, 1, 1)$],
-      [算符性质], [幺正], [反幺正],
-      [虚数单位], [$P i P^(-1) = i$], [$T i T^(-1) = -i$],
-      [能量 $H$], [$H -> H$], [$H -> H$],
-      [动量 $vb(P)$], [$vb(P) -> -vb(P)$], [$vb(P) -> -vb(P)$],
-      [角动量 $vb(J)$], [$vb(J) -> vb(J)$], [$vb(J) -> -vb(J)$],
-      [Boost 生成元 $vb(K)$], [$vb(K) -> -vb(K)$], [$vb(K) -> vb(K)$],
-      [螺旋度 $h = vb(J) dot vb(P) / norm(vb(P))$], [$h -> -h$], [$h -> h$],
-      [正能态的四动量本征值], [$(E, p) -> (E, -p)$], [$(E, p) -> (E, -p)$],
-    ),
-    caption: [空间反射与时间反演的基本性质],
-  )
-  特别注意：几何时间反演直接作用于四矢量得到 $cal(T) p = (-E, p)$，但反幺正时间反演作用于量子态后，其物理四动量本征值是 $(E, -p) = cal(P) p$。
+#figure(
+  table(
+    columns: 3,
+    table.header([比较项目], [空间反射 $P$], [时间反演 $T$]),
+    [几何变换], [$(t, vb(x)) -> (t, -vb(x))$], [$(t, vb(x)) -> (-t, vb(x))$],
+    [几何矩阵], [$cal(P) = diag(1, -1, -1, -1)$], [$cal(T) = diag(-1, 1, 1, 1)$],
+    [算符性质], [幺正], [反幺正],
+    [虚数单位], [$P i P^(-1) = i$], [$T i T^(-1) = -i$],
+    [能量 $H$], [$H -> H$], [$H -> H$],
+    [动量 $vb(P)$], [$vb(P) -> -vb(P)$], [$vb(P) -> -vb(P)$],
+    [角动量 $vb(J)$], [$vb(J) -> vb(J)$], [$vb(J) -> -vb(J)$],
+    [Boost 生成元 $vb(K)$], [$vb(K) -> -vb(K)$], [$vb(K) -> vb(K)$],
+    [螺旋度 $h = vb(J) dot vb(P) / norm(vb(P))$], [$h -> -h$], [$h -> h$],
+    [正能态的四动量本征值], [$(E, p) -> (E, -p)$], [$(E, p) -> (E, -p)$],
+  ),
+  caption: [空间反射与时间反演的基本性质],
+)
+特别注意：几何时间反演直接作用于四矢量得到 $cal(T) p = (-E, p)$，但反幺正时间反演作用于量子态后，其物理四动量本征值是 $(E, -p) = cal(P) p$。
 
-  #figure(
-    table(
-      columns: 3,
-      table.header([粒子类别], [空间反射 $P$], [时间反演 $T$]),
-      [有质量正能粒子 $M > 0$],
-      [$P Psi_(p, sigma) = eta Psi_(cal(P) p, sigma)$],
-      [$T Psi_(p, sigma) = (-1)^(j - sigma) Psi_(cal(P) p, -sigma)$],
+#figure(
+  table(
+    columns: 3,
+    table.header([粒子类别], [空间反射 $P$], [时间反演 $T$]),
+    [有质量正能粒子 $M > 0$],
+    [$P Psi_(p, sigma) = eta Psi_(cal(P) p, sigma)$],
+    [$T Psi_(p, sigma) = (-1)^(j - sigma) Psi_(cal(P) p, -sigma)$],
 
-      [自旋投影], [静止参考态的 $sigma$ 不变], [$sigma -> -sigma$],
-      [无质量正能粒子 $M = 0$],
-      [$P Psi_(p, sigma) = eta_sigma e^(plus.minus i pi sigma) Psi_(cal(P) p, -sigma)$],
-      [$T Psi_(p, sigma) = zeta_sigma e^(plus.minus i pi sigma) Psi_(cal(P) p, sigma)$],
+    [自旋投影], [静止参考态的 $sigma$ 不变], [$sigma -> -sigma$],
+    [无质量正能粒子 $M = 0$],
+    [$P Psi_(p, sigma) = eta_sigma e^(plus.minus i pi sigma) Psi_(cal(P) p, -sigma)$],
+    [$T Psi_(p, sigma) = zeta_sigma e^(plus.minus i pi sigma) Psi_(cal(P) p, sigma)$],
 
-      [螺旋度], [$sigma -> -sigma$], [$sigma -> sigma$],
-      [额外结论],
-      [有质量态可定义内禀宇称 $eta = plus.minus 1$；无质量非零螺旋度若要求宇称对称，须有相反螺旋度的对应态],
-      [对单份标准自旋 $j$ 表示，$T^2 = (-1)^(2 j) 1$],
+    [螺旋度], [$sigma -> -sigma$], [$sigma -> sigma$],
+    [额外结论],
+    [有质量态可定义内禀宇称 $eta = plus.minus 1$；无质量非零螺旋度若要求宇称对称，须有相反螺旋度的对应态],
+    [对单份标准自旋 $j$ 表示，$T^2 = (-1)^(2 j) 1$],
 
-      [相位说明],
-      [*$eta$、$eta_sigma$* 为宇称相位；无质量态的指数符号取决于角度分段约定],
-      [有质量态已通过选基消去公共相位；$zeta_sigma$ 及无质量态的指数相位与反演实现、选基有关],
-    ),
-    caption: [空间反射与时间反演对单粒子态的作用  ],
-  )
-]
+    [相位说明],
+    [*$eta$、$eta_sigma$* 为宇称相位；无质量态的指数符号取决于角度分段约定],
+    [有质量态已通过选基消去公共相位；$zeta_sigma$ 及无质量态的指数相位与反演实现、选基有关],
+  ),
+  caption: [空间反射与时间反演对单粒子态的作用  ],
+)
+
 核心区别：空间反射只反转动量，不反转角动量；时间反演同时反转动量和角动量。因此两者虽然对正能态的动量作用相同，但对螺旋度的作用恰好相反。
 
 若时间反演是幺正的，要使 $e^(-i H t)$ 变成 $e^(i H t)$ 就须把 $H$ 变成 $-H$。反幺正变换同时使 $i -> -i$，从而能反转演化方向并保留正能谱。
@@ -4292,13 +4375,13 @@ $
 
   在静止系，$T ket(sigma)=c_sigma ket(-sigma)$ 且 $abs(c_sigma)=1$。把 $T J_+=-J_- T$ 施加于 $ket(sigma)$，第 15 题两侧的根号相同，故 $c_(sigma+1)=-c_sigma$。设 $c_j=zeta$，则
   $
-    T ket(sigma)=zeta (-1)^(j-sigma) ket(-sigma).
+    T ket(sigma)=zeta (-1)^(j-sigma) ket(-sigma)
   $
   第二次作用时须复共轭第一次的系数，
   $
     T^2 ket(sigma)
-      =zeta^* zeta (-1)^(j-sigma+j+sigma) ket(sigma)
-      =(-1)^(2j) ket(sigma).
+    =zeta^* zeta (-1)^(j-sigma+j+sigma) ket(sigma)
+    =(-1)^(2j) ket(sigma)
   $
   $T$ 将标准推进 $L(vb(p))$ 变成 $L(-vb(p))$，故 $T^2$ 与推进对易，结论可搬到任意 $p$。
 
@@ -4306,15 +4389,14 @@ $
 
   取 $k=(kappa,0,0,kappa)$。动量和角动量同时反向，螺旋度不变。绕 $y$ 轴转 $pi$ 的 $R$ 也把 $vb(k)$ 变为 $-vb(k)$ 且保螺旋度，故在所取单份表示中
   $
-    T Psi_(k,sigma)=zeta_sigma U(R) Psi_(k,sigma), quad abs(zeta_sigma)=1.
+    T Psi_(k,sigma)=zeta_sigma U(R) Psi_(k,sigma), quad abs(zeta_sigma)=1
   $
   因此
   $
-    T^2 Psi_(k,sigma)
-       &=zeta_sigma^* U(R)T Psi_(k,sigma)
-         =U(R)^2 Psi_(k,sigma) \
-       &=e^(-2 pi i sigma) Psi_(k,sigma)
-         =(-1)^(2 sigma) Psi_(k,sigma).
+    T^2 Psi_(k,sigma) & =zeta_sigma^* U(R)T Psi_(k,sigma)
+                        =U(R)^2 Psi_(k,sigma) \
+                      & =e^(-2 pi i sigma) Psi_(k,sigma)
+                        =(-1)^(2 sigma) Psi_(k,sigma)
   $
   在覆盖群中绕任意轴转 $2pi$ 对应同一个中心元，因此可用绕 $vb(k)$ 方向的转动求它的相位。对一般 $p$，$T^2$ 仍与 $U(L(p))$ 对易。这里 $2 sigma$ 的奇偶性有意义，负螺旋度也适用。整个推导都不需要给无质量粒子构造静止系。
 ]
@@ -4323,7 +4405,7 @@ $
 
 前面已经通过 Poincaré 对称性，确定了粒子的质量、自旋或螺旋度，以及它们在时空变换下的行为。现在要进一步回答：如果两个粒子的质量、自旋完全相同，为什么它们仍然可能是不同的粒子？又应该使用什么量子数区分它们？
 
-答案就是：除了时空对称性，粒子还可能携带由内部对称性决定的量子数，例如电荷。
+答案就是：除了时空对称性*，粒子还可能携带由内部对称性决定的量子数*，例如电荷。
 
 只讨论内部对称性为若干个相互独立的$"U"(1)$对称性构成的情况
 $
@@ -4367,43 +4449,42 @@ $
 $
 不像有质量单粒子态空间旋转那样混合$sigma$。例如电子和正电子的质量、自旋相同，但电荷相反。所以内部量子数的作用，就是进一步区分 Poincaré 分类尚不能区分的粒子类型。
 
-#block(breakable: false)[
-  #note(subname: [复标量场的 $"U"(1)$ 对称性与 Noether 荷])[
-    考虑自由复标量场：
-    $
-      cal(L) = partial_mu phi^* partial^mu phi - m^2 phi^* phi
-    $
-    考虑变换
-    $
-      phi(x) -> e^(i theta) phi(x), phi^*(x) -> e^(- i theta) phi^*(x)
-    $
-    从而
-    $
-      cal(L) -> cal(L)' = cal(L)
-    $
-    这是全局不变的$"U"(1)$对称性。无穷小$theta$有
-    $
-      delta phi = i theta phi, delta phi^* = - i theta phi^*
-    $
-    Noether 定理给出守恒流
-    $
-      j^mu = i (phi^* partial^mu phi - phi partial^mu phi^*)
-    $
-    满足
-    $
-      partial_mu j^mu = 0
-    $
-    因此空间积分
-    $
-      Q = integral dd(x, 3) j^0
-    $
-    在合适边界条件下守恒
-    $
-      dv(Q, t) = 0
-    $
-    量子化后，$Q$ 成为 Hilbert 空间上的Hermite算符，其本征值用来标记带不同内部荷的粒子态。
-  ]
+#note(subname: [复标量场的 $"U"(1)$ 对称性与 Noether 荷])[
+  考虑自由复标量场：
+  $
+    cal(L) = partial_mu phi^* partial^mu phi - m^2 phi^* phi
+  $
+  考虑变换
+  $
+    phi(x) -> e^(i theta) phi(x), phi^*(x) -> e^(- i theta) phi^*(x)
+  $
+  从而
+  $
+    cal(L) -> cal(L)' = cal(L)
+  $
+  这是全局不变的$"U"(1)$对称性。无穷小$theta$有
+  $
+    delta phi = i theta phi, delta phi^* = - i theta phi^*
+  $
+  Noether 定理给出守恒流
+  $
+    j^mu = i (phi^* partial^mu phi - phi partial^mu phi^*)
+  $
+  满足
+  $
+    partial_mu j^mu = 0
+  $
+  因此空间积分
+  $
+    Q = integral dd(x, 3) j^0
+  $
+  在合适边界条件下守恒
+  $
+    dv(Q, t) = 0
+  $
+  量子化后，$Q$ 成为 Hilbert 空间上的Hermite算符，其本征值用来标记带不同内部荷的粒子态。
 ]
+
 
 #note(subname: [非Abel内部对称性意味着出现相互作用吗？])[
   不意味着。这是群的代数结构与动力学之间的区别。
@@ -4458,13 +4539,13 @@ $
 
 电子与正电子的质量、自旋相同，但换参考系不会把电荷翻转。还要给出内部对称性的量子数，才能把它们区分开来。
 
-#block(sticky:true)[
+
 == 小结
 
 === 量子力学与狭义相对论基本原理
 
 Hilbert23问之第6问——物理学的公理化，其五条基本原理如下
-]
+
 #figure(
   three-line-table[
     | 条目 | 原理 | 核心意义 |
@@ -4493,7 +4574,7 @@ $
   three-line-table[
     | 条目 | 原理 | 核心意义 |
     | 原理一 | 描写微观系统状态的数学量是 Hilbert 空间中的矢量，相差一个复数因子的两个矢量，描写同一状态 | 态空间 |
-    | 原理二 | (1)描述可观测量 Hilbert 空间中的 Hermitian 算符\ (2)物理量测量的可能取值是相应算符的本征值 \ (3)归一化态 $Psi$ 投影到归一化本征态 $Psi_n$ 的概率为 $abs(braket(Psi_n,Psi))^2$ | 可观测量与 Born 规则 |
+    | 原理二 | (1)描述可观测量 Hilbert 空间中的 Hermitian 算符\ (2)物理量测量的可能取值是相应算符的本征值 \ (3)归一化态 $Psi$ 投影到归一化本征态 $Psi_n$ 的概率为 $abs(braket(Psi_n, Psi))^2$ | 可观测量与 Born 规则 |
     | 原理三 | 每个粒子的直角坐标位置算符$X_i$和正则动量算符$P_i$ $[X_i, X_j] = 0, [P_i, P_j] = 0, [X_i, P_j] = i hbar delta_(i j)$ | 正则对易关系 |
     | 原理四 | 量子态随时间变化的规律 $i hbar pdv(, t) Psi(t) = H Psi(t)$ | Schrödinger 方程 |
     | 原理五 | 对于一对全同粒子的交换，态矢量或者对称，或者反对称；前者对应Boson，后者对应Fermion | 全同粒子的交换对称性 |
@@ -4515,7 +4596,7 @@ $
 连续 Poincaré 变换的总公式
 $
   U(Lambda, a) Psi_(p, sigma) = sqrt((Lambda p)^0/p^0) e^(i a dot (Lambda p)) sum_(sigma') D_(sigma' sigma)(W(Lambda, p)) Psi_(Lambda p, sigma')
-$ <text.maroon>
+$ <text.red>
 其中
 $
   W(Lambda, p) = L^(-1)(Lambda p) Lambda L(p)
@@ -4618,6 +4699,6 @@ M=0:\ ISO(2)\longrightarrow\lambda
 
 以真空中的 $gamma -> e^- e^+$ 为例，电荷守恒允许这个过程，四动量守恒却要求
 $
-  0=k^2=(p_-+p_+)^2>=4m_e^2.
+  0=k^2=(p_-+p_+)^2>=4m_e^2
 $
 若有两个迎头相撞的光子，总四动量的平方就可以达到阈值。守恒律能判断反应在运动学上是否允许，计算发生的概率还需要多粒子态和相互作用。
